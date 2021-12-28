@@ -396,7 +396,7 @@ In questo step si deve effettuare la creazione dell’immagine personalizzata ba
 	./build
 	```
 
-## PARTE AGENT
+## PARTE WAGENT
 
 1. ### **Crossbar**
 	**A.** Navigare nella cartella `4-iotronic-crossbar`:
