@@ -212,16 +212,16 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	    └── iotronic.pem
 	```
 
-3.	### **Configurazione del database MySql**
-In questo step si deve effettuare la creazione dell’immagine personalizzata basata sul layer docker:
-	```
-	mariadb:focal
-	```
-	che viene scaricato col comando:
-	```
-	$ docker pull mariadb:focal
-	```
-	**A.**	navigare nella cartella 1-mysql
+3. ### **Configurazione del database MySql**
+   In questo step si deve effettuare la creazione dell’immagine personalizzata basata sul layer docker:
+   `mariadb:focal`
+   che viene scaricato col comando:
+   `$ docker pull mariadb:focal`
+
+	**A.**	navigare nella cartella `1-mysql`:
+
+        $ cd 1-mysql/
+
 
 	**B.**	le utenze e le password del database possono essere definite nel template **initfile.sql** all’interno della cartella stessa.
 
