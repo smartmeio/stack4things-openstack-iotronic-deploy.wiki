@@ -1,5 +1,5 @@
 ## Introduzione
-L'obiettivo della guida é descrivere come realizzare una Proof of Concept (PoC) per un sistema completamente funzionante dello stack Iotronic comprensivo di una macchina `controller` e di una o piú macchine `wagent`.
+L'obiettivo della guida é descrivere come realizzare un un sistema completamente funzionante, tramite docker e docker-compose, dello stack Iotronic comprensivo di una macchina `controller` e di una o piú macchine `wagent`.
 
 Vengono pertanto richieste almeno due macchine virtuali su cloud computing e l'installazione dello stack docker sulle stesse oltre che dei pacchetti base di produttivitá e compilazione dei sorgenti.
 
@@ -396,7 +396,7 @@ In questo step si deve effettuare la creazione dell’immagine personalizzata ba
 	./build
 	```
 
-## PARTE WAGENT
+## PARTE AGENT
 
 1. ### **Crossbar**
 	**A.** Navigare nella cartella `4-iotronic-crossbar`:
@@ -616,4 +616,3 @@ wstun:
      - https://demo-wagent.smartme.io:8080
 
 sul container `s4t_conductor` della macchina **CONTROLLER** verificare che il nuovo wagent sia stato rilevato.
-
