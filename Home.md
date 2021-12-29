@@ -242,8 +242,9 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	```
 
 	come si puó vedere dal file di configurazione iniziale, sono stati creati i due utenti e relativi database:
-		- s4t_keystone
-		- s4t_iotronic
+
+	* s4t_keystone
+	* s4t_iotronic
 
 	con password di default `<IOTRONIC_DBPASS>` che nel nostro caso ha come valore di default `sm3d3m0n`
 
@@ -289,7 +290,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	fi
 	```
 
-	**C.**lanciare lo script:
+	**C.** lanciare lo script:
 	```
 	$ ./build
 	```
