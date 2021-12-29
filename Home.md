@@ -1,5 +1,5 @@
 ## Introduzione
-L'obiettivo della guida é descrivere come realizzare un un sistema completamente funzionante, tramite docker e docker-compose, dello stack Iotronic comprensivo di una macchina `controller` e di una o piú macchine `wagent`.
+L'obiettivo della guida é descrivere come realizzare un un sistema completamente funzionante, tramite docker e docker-compose, dello stack Iotronic comprensivo di una macchina **controller** e di una o piú macchine **wagent**.
 
 Vengono pertanto richieste almeno due macchine virtuali su cloud computing e l'installazione dello stack docker sulle stesse oltre che dei pacchetti base di produttivitá e compilazione dei sorgenti.
 
