@@ -386,7 +386,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	$ cd 6-ui/build
 	```
 
-	**B.** modificare il file `conf/local_settings.py` (controllando HTTPS) in base al dominio scelto per la macchina controller:
+	**B.** modificare il file `conf/local_settings.py` (controllando HTTPS) in base al dominio scelto per la macchina **controller**:
 	```
 	OPENSTACK_HOST = "demo-controller.smartme.io"
 	OPENSTACK_KEYSTONE_URL = "https://%s:5000/v3" % OPENSTACK_HOST
