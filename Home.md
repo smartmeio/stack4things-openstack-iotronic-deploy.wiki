@@ -151,7 +151,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	```
 
 2. ### **Certification Authority**
-Creare la Certification Autorithy (CA) ed i relativi certificati di sicurezza con i seguenti comandi:
+   Creare la Certification Autorithy (CA) ed i relativi certificati di sicurezza con i seguenti comandi:
 
 	**A.**	navigare nella cartella 0-CA e lanciare lo script ./ca_create:
 
