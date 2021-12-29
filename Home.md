@@ -409,7 +409,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	./build
 	```
 2. ### **WSTun**
-	**A.**Navigare da shell nella cartella `4-iotronic-wstun`:
+	**A.** Navigare da shell nella cartella `4-iotronic-wstun`:
 	```
 	$ cd 4-iotronic-wstun/
 	```
@@ -430,7 +430,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	```
 
 3. ### **WAgent**
-	**A.**La macchina  deve risiedere su un server le cui porte sono raggiungibili dall’esterno in particolare la `8181` (crossbar) e la `8080` (wstun)
+	**A.** La macchina  deve risiedere su un server le cui porte sono raggiungibili dall’esterno in particolare la `8181` (crossbar) e la `8080` (wstun)
 
 	**B.** il container viene lanciato col volume condiviso  `s4t_iotronic_wagent_wstun` insieme al container di wstun.
 
