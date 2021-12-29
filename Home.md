@@ -11,7 +11,7 @@ Vengono pertanto richieste almeno due macchine virtuali su cloud computing e l'i
 	- VM wagent: demo-wagent.smartme.io
 
 ### VM controller
-La VM di tipo `controller`, basata su **Ubuntu 20.04 LTS**, ha un'istanza fisica di `nginx` e 5 istanze di container docker con relativi volumi dedicati:
+La VM di tipo **controller**, basata su **Ubuntu 20.04 LTS**, ha un'istanza fisica di **nginx** e 5 istanze di container docker con relativi volumi dedicati:
 
 * nginx
 * s4t_mysql [oppure istanza remota OVH]
@@ -23,7 +23,7 @@ La VM di tipo `controller`, basata su **Ubuntu 20.04 LTS**, ha un'istanza fisica
 Le instanze di tipo `s4t_*` sono legate alla macchina host tramite mapping delle porte interne (bridge di rete di docker) ed identificate nella lista sopra dalla nomenclatura `P[<numero porta>]`.
 
 ### VM wagent
-La VM di tipo `wagent`, basata su **Ubuntu 20.04 LTS**, ha invece 3 istanze di container docker con relativi volumi dedicati:
+La VM di tipo **wagent**, basata su **Ubuntu 20.04 LTS**, ha invece 3 istanze di container docker con relativi volumi dedicati:
 
 * s4t_iotronic_wstun -> P[8080]
 * s4t_iotronic_crossbar -> P[8181]
@@ -81,7 +81,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	```
 	**C.** creazione dei certificati per nginx
 
-	Effettuare la creazione dei certificati per registrare il dominio della macchina controller su nginx con il comando:
+	Effettuare la creazione dei certificati per registrare il dominio della macchina **controller** su nginx con il comando:
 	```
 	certbot --nginx
 	```
@@ -323,7 +323,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	HTTPS=true
 	```
 
-	**D.**	modificare il file `conf/adminrc`in base al dominio scelto per la macchina relativa al sistema `CONTROLLER`. Nel nostro caso abbiamo:
+	**D.**	modificare il file `conf/adminrc`in base al dominio scelto per la macchina relativa al sistema **controller**. Nel nostro caso abbiamo:
 	```
 	OS_PROJECT_DOMAIN_NAME=Default
 	OS_USER_DOMAIN_NAME=Default
@@ -438,7 +438,7 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	```
 	$ cd 5-wagent/
 	```
-	e modificare il file `conf/iotronic.conf` in base al dominio scelto per le macchine di controller / wagent :
+	e modificare il file `conf/iotronic.conf` in base al dominio scelto per le macchine di **controller / wagent** :
 	```
 	# rabbitmq
 	transport_url=rabbit://openstack:<RABBIT_PASS>@s4t_rabbitmq:5672/
