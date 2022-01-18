@@ -9,6 +9,8 @@ Vengono pertanto richieste almeno due macchine virtuali su cloud computing e l'i
 * Creazione dei domini dedicati per la macchina controller e la macchina wagent (uno o piú a seconda dell'infrastruttura). In questa guida sono stati scelti questi domini:
 	- VM controller: demo-controller.smartme.io
 	- VM wagent: demo-wagent.smartme.io
+  
+inoltre bisogna far puntare i sottodomini verso la macchina controller sulla quale risponderà il dns pilotato da Designate con le opportune entry NS.
 
 ### VM controller
 La VM di tipo **controller**, basata su **Ubuntu 20.04 LTS**, ha un'istanza fisica di **nginx** e 5 istanze di container docker con relativi volumi dedicati:
@@ -325,14 +327,15 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 
 	**D.**	modificare il file `conf/adminrc`in base al dominio scelto per la macchina relativa al sistema **controller**. Nel nostro caso abbiamo:
 	```
-	OS_PROJECT_DOMAIN_NAME=Default
-	OS_USER_DOMAIN_NAME=Default
-	OS_PROJECT_NAME=admin
-	OS_USERNAME=admin
-	OS_PASSWORD=smartme
-	OS_AUTH_URL=https://demo-controller.smartme.io:5000/v3
-	OS_IDENTITY_API_VERSION=3
-	OS_IMAGE_API_VERSION=2
+	export OS_PROJECT_DOMAIN_NAME=Default
+	export OS_USER_DOMAIN_NAME=Default
+	export OS_PROJECT_NAME=admin
+	export OS_USERNAME=admin
+	export OS_PASSWORD=smartme
+	export OS_AUTH_URL=https://demo-controller.smartme.io:5000/v3
+	export OS_IDENTITY_API_VERSION=3
+	export OS_IMAGE_API_VERSION=2
+
 	```
 
 	**E.**	Lanciare lo script di build dell’immagine col comando:
@@ -385,7 +388,6 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	```
 	$ cd 6-ui/build
 	```
-
 	**B.** modificare il file `conf/local_settings.py` (controllando HTTPS) in base al dominio scelto per la macchina **controller**:
 	```
 	OPENSTACK_HOST = "demo-controller.smartme.io"
@@ -395,6 +397,76 @@ Qui invece le instanze di tipo `s4t_*` agiscono *direttamente* sulle porte fisic
 	**C.**	lanciare la build dell’immagine con il comando:
 	```
 	./build
+	```
+9.  ### **Designate**
+ 	**A.** Navigare da shell nella cartella `7-designate/build`:
+	```
+	$ cd 7-designate/build
+	```
+	**B.** modificare il file `conf/designate.conf` in base ai cambiamenti effettuati negli step precedenti. In particolare:
+	```
+	# rabbitmq
+	transport_url=rabbit://openstack:<RABBIT_PASS>@s4t_rabbitmq:5672/
+
+	# MYSQL
+	[database]
+	connection =  mysql+pymysql://s4t_iotronic:<IOTRONIC_DBPASS>@s4t_iotronic_db/s4t_iotronic
+
+	# KEYSTONE
+	[keystone_authtoken]
+	www_authenticate_uri = https://demo-controller.smartme.io:5000
+	auth_url = https://demo-controller.smartme.io:5000
+	```
+	**C.**	modificare il file `scripts/designate-setup.sh` in questo modo:
+	```
+	IP_IOTRONIC="demo-controller.smartme.io"
+	DESIGNATE_PASS="smartme"
+	HTTPS=true
+
+	```
+	**D.**	modificare il file `conf/adminrc`in base al dominio scelto per la macchina relativa al sistema **controller**. Nel nostro caso abbiamo:
+	```
+	export OS_PROJECT_DOMAIN_NAME=Default
+	export OS_USER_DOMAIN_NAME=Default
+	export OS_PROJECT_NAME=admin
+	export OS_USERNAME=admin
+	export OS_PASSWORD=smartme
+	export OS_AUTH_URL=https://demo-controller.smartme.io:5000/v3
+	export OS_IDENTITY_API_VERSION=3
+	export OS_IMAGE_API_VERSION=2
+
+	```
+	**D.**	modificare il file `conf/pools.yaml`con il dominio della **controller**. Nel nostro caso abbiamo:
+	```
+	ns_records:
+    - hostname: demo-controller.smartme.io.
+      priority: 1
+	```
+	**E.** lanciare lo script di build della nuovo layer docker con il comando:
+	```
+	./build
+	```
+	**F.** Bisogna configurare iotronic-conductor per permettergli di comunicare con l'endpoint di Designate aggiungendo nel file **iotronic.conf** (sul volume se è gia' attivo il relativo container o su 3-conductor/build/conf/iotronic.conf) le impostazioni (domini e password) relative (NB l'utente deve essere **admin**)
+	```
+	[designate]
+	auth_url = https://demo-controller.smartme.io:5000/v3
+	url = https://demo-controller.smartme.io:9001
+	auth_strategy = password
+	project_domain_name = default
+	user_domain_name = default
+	region_name = RegionOne
+	project_name = admin
+	username = admin
+	password = smartme
+	retries = 3
+	project_domain_id= default
+	```
+	**G.** Bisogna configurare iotronic-ui con la lista delle zone dns possibili. Nel file **local_settings.py** (sul volume se è gia' attivo il relativo container o su 6-iotronic-ui/build/conf/local_settings.py) modificare la lista IOTRONIC_ZONES:
+	```
+	IOTRONIC_ZONES={
+		'test.iotronic.org',
+		'iot.iotronic.org'
+	}
 	```
 
 ## PARTE AGENT
@@ -473,7 +545,7 @@ in questo caso il valore di default é `smartme`. Lo stesso vale per il servizio
 ```
 RABBIT_PASS="<RABBIT_PASS>"
 ```
-anche qui di default impostata al valore `smartme`. I servizi `keystone` e `conductor` hanno in comune i seguenti valori di default come variabili di ambiente:
+anche qui di default impostata al valore `smartme`. I servizi `keystone`, `conductor` e `designate` hanno in comune i seguenti valori di default come variabili di ambiente:
 ```
 OS_PROJECT_DOMAIN_NAME=Default
 OS_USER_DOMAIN_NAME=Default
@@ -560,8 +632,13 @@ per  registrare gli Endpoint finali di openstack. In alternativa é possibile us
 ```
 $ docker exec -ti s4t_conductor openstack-setup
 ```
+**4.** Aggiunta zone su designate:
+```
+docker exec s4t_designate openstack zone create --email dnsmaster@example.com test.iotronic.org.
+docker exec s4t_designate openstack zone create --email dnsmaster@example.com iot.iotronic.org.
+```
 
-**4.** Test di verifica del funzionamento:
+**5.** Test di verifica del funzionamento:
 
 - nel container `s4t_conductor`:
  - -> verificare un eventuale errore su un "openstack token issue"
@@ -569,6 +646,7 @@ $ docker exec -ti s4t_conductor openstack-setup
 - da curl/browser verificare i seguenti URL:
  - -> https://demo-controller.smartme.io:8812
  - -> https://demo-controller.smartme.io:5000
+ - -> https://demo-controller.smartme.io:9001
 
 
 #### PARTE WAGENT
